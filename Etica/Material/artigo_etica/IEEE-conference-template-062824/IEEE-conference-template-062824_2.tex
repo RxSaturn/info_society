@@ -39,13 +39,11 @@ email address or ORCID}
 \maketitle
 
 \begin{abstract}
-This document is a model and instructions for \LaTeX.
-This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
-or Math in Paper Title or Abstract.
+A evolucao das Inteligencias Artificiais generativas tem desafiado os fundamentos tradicionais do direito autoral, criando uma tensao significativa entre inovacao tecnologica e protecao de direitos autorais. Em 2025, o cenario legal nos Estados Unidos apresenta desenvolvimentos importantes que definem os limites da protecao de copyright para obras geradas por IA e estabelecem precedentes sobre o uso de obras protegidas no treinamento de modelos de IA. Este artigo analisa o caso Thaler v. Perlmutter e as diretrizes do Congressional Research Service, avaliando se a legislacao atual e suficiente para as tecnologias de 2025.
 \end{abstract}
 
 \begin{IEEEkeywords}
-component, formatting, style, styling, insert.
+inteligencia artificial generativa, copyright, direitos autorais, fair use, etica em IA
 \end{IEEEkeywords}
 
 \section{Introdução}
@@ -75,22 +73,54 @@ Posteriormente, com o acumulo desses padrões e caracteristicas, o modelo é cap
 
 \section{Análise Crítica do grupo}
 
-Nessa seção será tratado a análise critica do grupo, sendo categorizada por analises individuais e posteriormente assimiladas em uma única análise.
-
-%https://www.congress.gov/crs-product/LSB10922#:~:text=If%20a%20generative%20AI%20output,to%20generate%20an%20infringing%20output.
-
-%https://www.bakerlaw.com/services/artificial-intelligence-ai/case-tracker-artificial-intelligence-copyrights-and-class-actions/
-
-%https://www.carltonfields.com/insights/publications/2025/no-copyright-protection-for-ai-assisted-creations-thaler-v-perlmutter
+Nessa seção será tratado a análise critica do grupo sobre as questoes eticas e legais de copyright em IAs generativas, sendo categorizada por analises individuais e posteriormente assimiladas em uma unica analise consolidada.
 
 \subsection{Daniel}
 
+A analise das fontes legais de 2025 revela mudancas significativas na protecao de obras geradas por IA. Segundo o caso Thaler v. Perlmutter \cite{b4}, decidido pelo Tribunal de Apelacoes do D.C. Circuit em marco de 2025, obras geradas autonomamente por inteligencias artificiais nao sao elegiveis para protecao de copyright. O tribunal confirmou unanimemente que o Copyright Act exige autoria humana como requisito fundamental.
+
+A decisao fundamentou-se em multiplas disposicoes do Copyright Act que pressupoe atributos especificamente humanos: (1) propriedade inicial no autor; (2) duracao do copyright baseada na morte do autor; (3) heranca por viuvo ou filhos sobreviventes; (4) exigencia de assinatura para transferencia; (5) protecao baseada em nacionalidade ou domicilio do autor; e (6) definicao de obra conjunta baseada na intencao dos autores \cite{b4}.
+
+Esta decisao tem implicacoes profundas: qualquer obra criada completamente por uma IA, sem contribuicao criativa humana substancial, nao pode ser protegida por copyright, caindo imediatamente em dominio publico. Isso incentiva modelos de criacao onde humanos trabalham em colaboracao com IA, ao inves de delegar completamente a criacao a maquina.
+
+Do ponto de vista etico, esta decisao preserva o equilibrio entre inovacao tecnologica e protecao dos direitos dos criadores humanos. No entanto, levanta questoes sobre a sustentabilidade economica de empresas que dependem exclusivamente de conteudo gerado por IA.
+
 \subsection{Euler}
+
+A analise do Congressional Research Service (LSB10922) de julho de 2025 \cite{b5} fornece um framework importante para entender a aplicacao da doutrina de fair use no contexto de IAs generativas. Os quatro fatores estatutarios de fair use apresentam desafios unicos quando aplicados ao treinamento de modelos de IA.
+
+O primeiro fator examina o proposito e carater do uso. O treinamento de modelos de IA pode ser considerado transformativo, pois converte obras individuais em padroes estatisticos. No entanto, o proposito comercial da maioria das empresas de IA pesa contra o fair use. A questao permanece controversa: o uso e suficientemente transformativo para superar sua natureza comercial?
+
+O segundo fator, natureza da obra protegida, e particularmente problematico pois muitas obras usadas no treinamento (livros, arte, musica) sao altamente criativas, pesando contra o fair use. O terceiro fator, quantidade usada, tambem desafia o fair use ja que modelos de IA frequentemente sao treinados usando obras completas.
+
+O quarto fator, efeito sobre o mercado potencial, e frequentemente o mais importante na analise. Ha preocupacoes significativas de que IAs generativas possam substituir criadores humanos, causando danos tanto diretos (competicao com a obra original) quanto indiretos (reducao da demanda por obras similares).
+
+Segundo o rastreador de casos da BakerHostetler \cite{b6}, o caso Thomson Reuters v. ROSS Intelligence tornou-se o primeiro a decidir sobre fair use no treinamento de IA. Em fevereiro de 2025, o tribunal rejeitou o argumento de fair use em summary judgment, estabelecendo um precedente inicial desfavoravel. Este caso esta atualmente em apelacao e pode remodelar completamente a analise de fair use para IA.
 
 \subsection{Henrique}
 
+Os litigios em curso revelam a complexidade das questoes de copyright em IA. Alem do caso Thomson Reuters, multiplos processos importantes estao moldando o cenario legal \cite{b6}. O caso Andersen v. Stability AI, com julgamento marcado para abril de 2027, representa artistas visuais processando empresas como Stability AI, Midjourney e DeviantArt por uso nao autorizado de bilhoes de imagens protegidas.
+
+Getty Images v. Stability AI levanta questoes tanto de copyright quanto de marca registrada, sendo particularmente relevante pois a presenca de marcas d'agua nas imagens de treinamento pode indicar conhecimento de que as imagens eram protegidas. O caso In re: OpenAI MDL consolida 12 casos separados no Distrito Sul de Nova York, envolvendo autores, jornalistas e criadores de midia contra OpenAI e Microsoft.
+
+A analise de Carlton Fields sobre Thaler v. Perlmutter \cite{b4} destaca que a decisao estabelece claramente: obras geradas por IA sem autoria humana nao recebem protecao de copyright. Para desenvolvedores de IA, isso significa que devem implementar salvaguardas para minimizar reproducao de obras protegidas e considerar sistemas de opt-out para criadores.
+
+A responsabilidade por infracao permanece complexa. O Congressional Research Service \cite{b5} discute tres tipos de responsabilidade: (1) responsabilidade direta, quando empresas fazem copias durante treinamento ou usuarios usam outputs infratores; (2) responsabilidade contributiva, quando alguem facilita infracao com conhecimento; e (3) responsabilidade vicaria, quando ha interesse financeiro direto na atividade infratora.
+
+Do ponto de vista etico, a tensao fundamental e entre incentivo a inovacao tecnologica e protecao dos direitos dos criadores. A concentracao de beneficios economicos em grandes empresas de tecnologia, enquanto criadores individuais arcam com os custos de ter suas obras usadas sem compensacao, levanta questoes serias de justica distributiva e equidade.
+
 
 \section{Conclusão}
+
+A analise das fontes legais de 2025 demonstra que a legislacao atual de copyright enfrenta desafios significativos ao lidar com inteligencias artificiais generativas. O caso Thaler v. Perlmutter estabeleceu claramente que obras geradas autonomamente por IA nao recebem protecao de copyright, preservando o requisito fundamental de autoria humana. Esta decisao, embora proteja os principios tradicionais do direito autoral, levanta questoes sobre a sustentabilidade de modelos de negocio baseados em conteudo puramente gerado por IA.
+
+A aplicacao da doutrina de fair use ao treinamento de IA permanece incerta, com o caso Thomson Reuters v. ROSS representando o primeiro precedente desfavoravel. Os multiplos litigios em andamento - envolvendo artistas visuais, escritores, musicos e empresas de midia contra grandes empresas de tecnologia - indicam que esta sera uma area de intensa atividade juridica nos proximos anos.
+
+Do ponto de vista etico, a tensao entre inovacao tecnologica e protecao de direitos autorais reflete questoes mais amplas de justica distributiva. A concentracao de beneficios economicos da IA generativa em grandes empresas, enquanto criadores individuais veem suas obras usadas sem compensacao, sugere a necessidade de novos mecanismos de licenciamento e compensacao.
+
+A legislacao atual fornece uma base solida com o requisito de autoria humana, mas mostra-se insuficiente para abordar questoes especificas do treinamento de IA e responsabilidade por outputs infratores. Recomenda-se que o Congresso considere: (1) clarificacao legislativa sobre fair use no contexto de IA; (2) criacao de sistemas de licenciamento coletivo ou compulsorio; (3) requisitos de transparencia sobre fontes de dados de treinamento; e (4) mecanismos de opt-out para criadores que nao desejam suas obras usadas em treinamento de IA.
+
+Somente atraves de um equilibrio cuidadoso entre incentivos a inovacao e protecao dos direitos dos criadores sera possivel garantir que os beneficios da IA generativa sejam amplamente compartilhados, respeitando tanto a contribuicao criativa humana quanto o potencial transformador da tecnologia.
 
 \section{Agradecimentos}
 
@@ -100,6 +130,9 @@ Agradecemos ao professor Felipe Faria pelos ensinamentos compartilhados durante 
 \bibitem{b1} Google. 2025. Gemini. Disponível em: https://gemini.google.com/app. Acesso em: 02/12/2025.
 \bibitem{b2} OpenAI, 2025. ChatGPT. Disponível em: https://chatgpt.com/. Acesso em: 02/12/2025.
 \bibitem{b3} Amazon. 2025. O que é IA generativa? - Explicação da IA generativa - AWS. Disponível em: https://aws.amazon.com/pt/what-is/generative-ai/. Acesso em: 16/12/2025.
+\bibitem{b4} Carlton Fields. 2025. No Copyright Protection for AI-Assisted Creations: Thaler v. Perlmutter. Disponível em: https://www.carltonfields.com/insights/publications/2025/no-copyright-protection-for-ai-assisted-creations-thaler-v-perlmutter. Acesso em: 01/01/2026.
+\bibitem{b5} Congressional Research Service. 2025. Generative Artificial Intelligence and Copyright Law. LSB10922, atualizado em julho de 2025. Disponível em: https://www.congress.gov/crs-product/LSB10922. Acesso em: 01/01/2026.
+\bibitem{b6} BakerHostetler. 2025. Case Tracker: Artificial Intelligence, Copyrights and Class Actions. Disponível em: https://www.bakerlaw.com/services/artificial-intelligence-ai/case-tracker-artificial-intelligence-copyrights-and-class-actions/. Acesso em: 01/01/2026.
 \end{thebibliography}
 
 \end{document}
