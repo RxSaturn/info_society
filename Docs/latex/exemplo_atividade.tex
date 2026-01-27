@@ -1,0 +1,377 @@
+\documentclass[atividade]{iftex2024}
+
+\addbibresource{referencias.bib}
+\titulo{Trabalho n°1 -- Contador MOD 8}
+\autor{Henrique Augusto G. Fernandes}
+\local{Bambuí -- MG}
+\data{2026-01-15}
+\instituicao[IFMG]{Instituto Federal de Minas Gerais}
+\campus{\textit{Campus} Bambuí}
+\curso{Bacharelado}{Engenharia de Computação}
+\professor[M]{Williams L. Nicomedes}
+\disciplina{BiSuEEA.512 -- Sistemas Embarcados}
+
+\begin{document}
+
+\maketitle
+
+\chapter{INTRODUÇÃO}
+
+Este documento apresenta a resolução do Trabalho n°1 da disciplina de Sistemas Embarcados, referente ao 2° semestre de 2025. O objetivo consiste em projetar e implementar um contador MOD 8 (módulo 8) utilizando flip-flops tipo JK descritos em linguagem VHDL.
+
+Conforme apresentado nas Notas de Aula 20, os circuitos sequenciais diferem dos combinacionais por possuírem elementos de memória, onde a saída depende não apenas das entradas atuais, mas também do estado anterior do circuito. O flip-flop tipo JK é um elemento fundamental para a construção de contadores, registradores e máquinas de estados.
+
+O trabalho está estruturado nas seguintes etapas:
+\begin{enumerate}
+	\item entendimento do funcionamento do contador MOD 8;
+	\item implementação do flip-flop tipo JK em VHDL;
+	\item construção do esquemático do contador a partir dos flip-flops;
+	\item verificação do funcionamento através de simulação.
+\end{enumerate}
+
+O desenvolvimento foi realizado no software Intel Quartus II, utilizando a técnica de \textbf{processos} para implementação do flip-flop JK e interconexão de múltiplas instâncias para formar o contador.
+
+\chapter{DESENVOLVIMENTO}
+
+\section{Fundamentos Teóricos}
+
+\subsection{Circuitos Sequenciais vs. Combinacionais}
+
+A distinção fundamental entre os dois tipos de circuitos digitais está apresentada na Tabela \ref{tab:comparacao}.
+
+\begin{table}[!htb]
+	\caption{Comparação entre circuitos combinacionais e sequenciais}
+	\label{tab:comparacao}
+	\centering
+	\begin{tabular}{|c|l|l|}
+		\hline
+		\textbf{Característica} & \textbf{Combinacional} & \textbf{Sequencial}        \\
+		\hline
+		Dependência             & Apenas entradas atuais & Entradas + estado anterior \\
+		\hline
+		Memória                 & Não possui             & Possui (flip-flops)        \\
+		\hline
+		Atualização             & Instantânea            & Na transição do clock      \\
+		\hline
+		Exemplos                & Decodificadores, MUX   & Contadores, registradores  \\
+		\hline
+	\end{tabular}
+	\legend{Elaborado pelo autor, 2026.}
+\end{table}
+
+\subsection{Flip-Flop tipo JK}
+
+O flip-flop JK é um elemento de memória versátil que implementa quatro operações distintas, conforme sua tabela de transição apresentada na Tabela \ref{tab:ff_jk}.
+
+\begin{table}[!htb]
+	\caption{Tabela de transição do flip-flop tipo JK}
+	\label{tab:ff_jk}
+	\centering
+	\begin{tabular}{|c|c|c|l|}
+		\hline
+		\textbf{J} & \textbf{K} & \textbf{Q(n+1)}   & \textbf{Operação}          \\
+		\hline
+		0          & 0          & Q(n)              & Mantém o estado atual      \\
+		\hline
+		0          & 1          & 0                 & Reset (força saída para 0) \\
+		\hline
+		1          & 0          & 1                 & Set (força saída para 1)   \\
+		\hline
+		1          & 1          & $\overline{Q(n)}$ & Toggle (inverte o estado)  \\
+		\hline
+	\end{tabular}
+	\legend{Elaborado pelo autor, 2026.}
+\end{table}
+
+Onde:
+\begin{itemize}
+	\item $Q(n)$: estado atual da saída;
+	\item $Q(n+1)$: próximo estado da saída (após a transição do clock);
+	\item $\overline{Q(n)}$: complemento do estado atual.
+\end{itemize}
+
+\subsection{Princípio de Funcionamento do Contador MOD 8}
+
+O contador MOD 8 é construído com \textbf{3 flip-flops JK} conectados em cascata, permitindo contar de 0 a 7 (8 estados distintos, pois $2^3 = 8$). A sequência de contagem é:
+
+\begin{equation}
+	000 \rightarrow 001 \rightarrow 010 \rightarrow 011 \rightarrow 100 \rightarrow 101 \rightarrow 110 \rightarrow 111 \rightarrow 000
+	\label{eq:sequencia}
+\end{equation}
+
+O funcionamento em cascata opera da seguinte forma:
+\begin{itemize}
+	\item \textbf{FF0} (LSB): recebe o clock principal; com J=K=1, alterna a cada pulso;
+	\item \textbf{FF1}: recebe a saída Q0 como clock; alterna quando Q0 faz transição;
+	\item \textbf{FF2} (MSB): recebe a saída Q1 como clock; alterna quando Q1 faz transição.
+\end{itemize}
+
+Esta configuração implementa um \textbf{divisor de frequência}:
+\begin{itemize}
+	\item Q0: $f_{Q0} = f_{clock} / 2$
+	\item Q1: $f_{Q1} = f_{clock} / 4$
+	\item Q2: $f_{Q2} = f_{clock} / 8$
+\end{itemize}
+
+\section{Implementação do Flip-Flop JK em VHDL}
+
+O Quadro \ref{qua:codigo_ff} apresenta o código VHDL desenvolvido para o flip-flop tipo JK, seguindo a metodologia das Notas de Aula 20.
+
+\begin{board}[!htb]
+	\centering
+	\caption{Código VHDL do flip-flop tipo JK}
+	\label{qua:codigo_ff}
+	\begin{varwidth}{\linewidth}
+		\begin{Verbatim}[frame=single,fontsize=\footnotesize]
+			-- ============================================================
+			-- Flip-Flop tipo JK
+			-- Disciplina: BiSuEEA.512 - Sistemas Embarcados
+			-- Descrição: Elemento de memória com transição na borda de
+			--            descida do clock. Implementa as operações:
+			--            Manter, Reset, Set e Toggle.
+			-- ============================================================
+
+			library ieee;
+			use ieee.std_logic_1164.all;
+
+			-- Entradas e saídas do Flip-Flop JK
+			entity BlocoFF_JK is
+			port(
+			J   : in  std_logic;  -- Entrada J
+			K   : in  std_logic;  -- Entrada K
+			clk : in  std_logic;  -- Sinal de clock
+			Q   : out std_logic   -- Saída Q
+			);
+			end BlocoFF_JK;
+
+			-- Lógica do Flip-Flop
+			architecture funcionamento of BlocoFF_JK is
+			-- Sinal auxiliar para armazenar o estado atual
+			-- Necessário pois não se pode ler uma saída (out)
+			signal Qstate : std_logic := '0';
+			begin
+			-- Processo sensível às entradas J, K e clock
+			process(J, K, clk)
+			begin
+			-- Transição na borda de DESCIDA do clock
+			if falling_edge(clk) then
+			-- J=1 e K=1: Toggle (inverte o estado)
+			if J = '1' and K = '1' then
+			Qstate <= not(Qstate);
+			-- J=1 e K=0: Set (força saída para '1')
+			elsif J = '1' and K = '0' then
+			Qstate <= '1';
+			-- J=0 e K=1: Reset (força saída para '0')
+			elsif J = '0' and K = '1' then
+			Qstate <= '0';
+			-- J=0 e K=0: Mantém (implícito)
+			end if;
+			end if;
+			end process;
+			-- Atribui o estado interno à saída
+			Q <= Qstate;
+			end funcionamento;
+		\end{Verbatim}
+		\vspace{-1em}
+		\legend{Elaborado pelo autor, 2026.}
+	\end{varwidth}
+\end{board}
+
+\subsection{Estrutura do Código}
+
+O código VHDL está organizado conforme a estrutura padrão:
+
+\begin{enumerate}
+	\item \textbf{Bibliotecas}: inclusão da biblioteca \texttt{ieee} e do pacote \texttt{std\_logic\_1164}, necessário para utilizar a função \texttt{falling\_edge()};
+
+	\item \textbf{Entidade} (\texttt{entity}): declaração das portas:
+	      \begin{itemize}
+		      \item \texttt{J}, \texttt{K}: entradas de controle do tipo \texttt{std\_logic};
+		      \item \texttt{clk}: sinal de clock do tipo \texttt{std\_logic};
+		      \item \texttt{Q}: saída do flip-flop;
+	      \end{itemize}
+
+	\item \textbf{Arquitetura} (\texttt{architecture}): implementação utilizando:
+	      \begin{itemize}
+		      \item sinal auxiliar \texttt{Qstate} para armazenar o estado interno;
+		      \item processo com detecção de borda de descida (\texttt{falling\_edge});
+		      \item estrutura \texttt{if-elsif} para implementar a tabela de transição.
+	      \end{itemize}
+\end{enumerate}
+
+\subsection{Justificativas Técnicas}
+
+\begin{enumerate}
+	\item \textbf{Sinal auxiliar \texttt{Qstate}}: em VHDL, uma porta declarada como \texttt{out} não pode ser lida internamente. Como a operação Toggle requer ler o valor atual para invertê-lo, utiliza-se um sinal interno;
+
+	\item \textbf{Inicialização \texttt{:= '0'}}: garante um estado inicial conhecido durante a simulação;
+
+	\item \textbf{Função \texttt{falling\_edge(clk)}}: detecta a transição de '1' para '0' no clock, conforme especificado nas notas de aula;
+
+	\item \textbf{Caso J=0, K=0 não implementado}: quando nenhuma condição é verdadeira, \texttt{Qstate} mantém seu valor automaticamente, implementando a operação "Manter" de forma implícita.
+\end{enumerate}
+
+\section{Construção do Esquemático do Contador MOD 8}
+
+\subsection{Geração do Bloco Lógico}
+
+Após a criação do arquivo VHDL, foram executados os seguintes procedimentos:
+
+\begin{enumerate}
+	\item Salvar o código como \texttt{BlocoFF\_JK.vhd};
+	\item \textbf{Processing} $\rightarrow$ \textbf{Analyze Current File};
+	\item \textbf{File} $\rightarrow$ \textbf{Create/Update} $\rightarrow$ \textbf{Create Symbol Files for Current File}.
+\end{enumerate}
+
+\subsection{Diagrama Esquemático}
+
+A Figura \ref{fig:esquematico} apresenta o diagrama esquemático do contador MOD 8, construído no Quartus II com três instâncias do bloco \texttt{BlocoFF\_JK} interconectadas.
+
+\begin{figure}[!htb]
+	\centering
+	\caption{Diagrama esquemático do contador MOD 8}
+	\label{fig:esquematico}
+	\includegraphics[width=\textwidth]{figuras/esquematico_contador.png}
+	\legend{Elaborado pelo autor, 2026.}
+\end{figure}
+
+\subsection{Descrição das Conexões}
+
+Conforme observado na Figura \ref{fig:esquematico}, as conexões foram realizadas da seguinte forma:
+
+\begin{enumerate}
+	\item \textbf{Entrada Vcc}: conectada às entradas J e K de todos os flip-flops, mantendo-os em modo Toggle (J=K=1);
+
+	\item \textbf{Entrada CLOCK}: conectada à entrada \texttt{clk} do primeiro flip-flop (inst);
+
+	\item \textbf{Cascateamento}:
+	      \begin{itemize}
+		      \item saída Q de inst $\rightarrow$ entrada clk de inst2;
+		      \item saída Q de inst2 $\rightarrow$ entrada clk de inst1;
+	      \end{itemize}
+
+	\item \textbf{Saídas}:
+	      \begin{itemize}
+		      \item Q0: saída do primeiro FF (inst) -- bit menos significativo;
+		      \item Q1: saída do segundo FF (inst2);
+		      \item Q2: saída do terceiro FF (inst1) -- bit mais significativo.
+	      \end{itemize}
+\end{enumerate}
+
+\subsection{Configuração do Projeto}
+
+Para compilação correta, o arquivo esquemático foi definido como entidade principal:
+
+\begin{enumerate}
+	\item No painel \textbf{Project Navigator}, clicar com botão direito sobre o arquivo \texttt{.bdf};
+	\item Selecionar \textbf{Set as Top-Level Entity};
+	\item Executar \textbf{Processing} $\rightarrow$ \textbf{Start Compilation}.
+\end{enumerate}
+
+\section{Simulação e Validação}
+
+\subsection{Configuração das Formas de Onda}
+
+Para validar o funcionamento do contador, foi criado um arquivo de simulação (\textit{University Program VWF}) com as seguintes configurações:
+
+\begin{itemize}
+	\item \textbf{End Time}: 1,6 $\mu$s;
+	\item \textbf{Clock}: período de 100 ns.
+\end{itemize}
+
+Os sinais configurados foram:
+\begin{enumerate}
+	\item \textbf{Vcc}: nível constante '1' (mantém J=K=1 em todos os FFs);
+	\item \textbf{CLOCK}: onda quadrada com período de 100 ns;
+	\item \textbf{Q0, Q1, Q2}: saídas do contador (observadas).
+\end{enumerate}
+
+\subsection{Resultados da Simulação}
+
+A Figura \ref{fig:waveform} apresenta as formas de onda resultantes da simulação funcional.
+
+\begin{figure}[!htb]
+	\centering
+	\caption{Formas de onda da simulação do contador MOD 8}
+	\label{fig:waveform}
+	\includegraphics[width=\textwidth]{figuras/waveform_contador.png}
+	\legend{Elaborado pelo autor, 2026.}
+\end{figure}
+
+\subsection{Análise dos Resultados}
+
+Analisando as formas de onda apresentadas na Figura \ref{fig:waveform}, verifica-se o comportamento esperado do contador:
+
+\begin{enumerate}[label=\alph*)]
+	\item \textbf{Q0 (LSB)}: alterna a cada borda de descida do clock, com frequência $f_{clock}/2$;
+
+	\item \textbf{Q1}: alterna a cada duas bordas de descida do clock principal, com frequência $f_{clock}/4$;
+
+	\item \textbf{Q2 (MSB)}: alterna a cada quatro bordas de descida do clock principal, com frequência $f_{clock}/8$.
+\end{enumerate}
+
+A Tabela \ref{tab:verificacao} apresenta a correspondência entre os pulsos de clock e os estados do contador.
+
+\begin{table}[!htb]
+	\caption{Verificação dos estados do contador MOD 8}
+	\label{tab:verificacao}
+	\centering
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		\textbf{Pulso} & \textbf{Q2} & \textbf{Q1} & \textbf{Q0} & \textbf{Decimal} \\
+		\hline
+		0 (inicial)    & 0           & 0           & 0           & 0                \\
+		\hline
+		1              & 0           & 0           & 1           & 1                \\
+		\hline
+		2              & 0           & 1           & 0           & 2                \\
+		\hline
+		3              & 0           & 1           & 1           & 3                \\
+		\hline
+		4              & 1           & 0           & 0           & 4                \\
+		\hline
+		5              & 1           & 0           & 1           & 5                \\
+		\hline
+		6              & 1           & 1           & 0           & 6                \\
+		\hline
+		7              & 1           & 1           & 1           & 7                \\
+		\hline
+		8              & 0           & 0           & 0           & 0 (reinicia)     \\
+		\hline
+	\end{tabular}
+	\legend{Elaborado pelo autor, 2026.}
+\end{table}
+
+\subsection{Diagrama de Tempo Teórico}
+
+O comportamento temporal esperado do contador pode ser representado da seguinte forma:
+
+\begin{itemize}
+	\item Após 8 pulsos de clock, o contador retorna ao estado inicial (000);
+	\item Cada flip-flop divide a frequência de entrada por 2;
+	\item O ciclo completo de contagem requer 8 períodos do clock principal.
+\end{itemize}
+
+Os resultados obtidos na simulação correspondem integralmente ao comportamento teórico esperado, confirmando a corretude da implementação.
+
+\chapter{CONCLUSÃO}
+
+Este trabalho apresentou o projeto e implementação de um contador MOD 8 utilizando flip-flops tipo JK descritos em linguagem VHDL. O desenvolvimento seguiu a metodologia apresentada nas Notas de Aula 20 da disciplina, abordando:
+
+\begin{enumerate}
+	\item \textbf{Fundamentos teóricos}: compreensão da diferença entre circuitos combinacionais e sequenciais, funcionamento do flip-flop JK e princípio de operação do contador em cascata;
+
+	\item \textbf{Implementação em VHDL}: desenvolvimento do código do flip-flop JK utilizando processos, detecção de borda de descida e sinal auxiliar para gerenciamento do estado interno;
+
+	\item \textbf{Construção do esquemático}: interconexão de três instâncias do bloco flip-flop para formar o contador MOD 8, com cascateamento das saídas para as entradas de clock;
+
+	\item \textbf{Validação por simulação}: verificação completa do funcionamento através de formas de onda no Quartus II.
+\end{enumerate}
+
+A simulação funcional validou completamente o comportamento do contador, demonstrando:
+\begin{itemize}
+	\item contagem correta de 0 a 7 em sequência binária crescente;
+	\item retorno automático ao estado inicial após o estado 7;
+	\item divisão de frequência correta em cada estágio ($f/2$, $f/4$, $f/8$).
+\end{itemize}
+\end{document}
