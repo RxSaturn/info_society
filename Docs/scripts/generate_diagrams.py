@@ -15,7 +15,16 @@ ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'assets')
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 # Configuração de fontes para português
-plt.rcParams['font.family'] = 'DejaVu Sans'
+# Use fallback to sans-serif if DejaVu Sans is not available
+try:
+    import matplotlib.font_manager as fm
+    available_fonts = [f.name for f in fm.fontManager.ttflist]
+    if 'DejaVu Sans' in available_fonts:
+        plt.rcParams['font.family'] = 'DejaVu Sans'
+    else:
+        plt.rcParams['font.family'] = 'sans-serif'
+except Exception:
+    plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['axes.unicode_minus'] = False
 
 
@@ -92,8 +101,7 @@ def create_lgpd_principles_diagram():
         
         circle = plt.Circle((x, y), 0.08, color=color, alpha=0.7)
         ax.add_patch(circle)
-        ax.text(x, y, name, ha='center', va='center', fontsize=8, fontweight='bold', color='white',
-               wrap=True)
+        ax.text(x, y, name, ha='center', va='center', fontsize=8, fontweight='bold', color='white')
         
         # Linha conectando ao centro
         ax.plot([center[0], x], [center[1], y], color=color, alpha=0.5, linewidth=2)
