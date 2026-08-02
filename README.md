@@ -5,7 +5,7 @@
 > Material, atividades e artigos das disciplinas de **Informática e Sociedade** e
 > **Ética e Exercício Profissional** — Engenharia de Computação, IFMG Campus Bambuí.
 
-[![Licença](https://img.shields.io/github/license/RxSaturn/info_society?label=licen%C3%A7a)](LICENSE)
+[![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC_BY--NC--SA_4.0-lightgrey)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Último commit](https://img.shields.io/github/last-commit/RxSaturn/info_society?label=%C3%BAltimo%20commit)](https://github.com/RxSaturn/info_society/commits/main)
 
