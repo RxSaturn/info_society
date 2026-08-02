@@ -1,4 +1,12 @@
-# Useful Links
+# Links de pesquisa — energia e clima
+
+Coletânea de links sobre energia renovável, energia nuclear e emissões brasileiras.
+
+> [!NOTE]
+> Material de pesquisa avulso. O arquivo veio da raiz do repositório, onde estava sem
+> contexto, e nenhum trabalho o cita hoje. Ele fica aqui como fonte de consulta da
+> disciplina de Informática e Sociedade.
+
 - Executive summary
   > https://www.iea.org/reports/renewables-2024/executive-summary
 - Clean Energy Opportunities: Nuclear & Renewables Complement Each Other
