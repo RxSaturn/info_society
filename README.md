@@ -1,6 +1,6 @@
 <!-- TODO(img): docs/img/banner.png — 1280x320, fundo escuro, titulo "Informatica e Sociedade / Etica e Exercicio Profissional", brasao do IFMG a esquerda -->
 
-# info_society
+# Informática e Sociedade | Ética e Exercício Profissional
 
 > Material, atividades e artigos das disciplinas de **Informática e Sociedade** e
 > **Ética e Exercício Profissional** — Engenharia de Computação, IFMG Campus Bambuí.
