@@ -61,7 +61,7 @@ def create_ethics_moral_law_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'etica_moral_lei.png'), dpi=150, bbox_inches='tight', 
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: etica_moral_lei.png")
+    print("✓ Diagrama salvo: etica_moral_lei.png")
 
 
 def create_lgpd_principles_diagram():
@@ -117,7 +117,7 @@ def create_lgpd_principles_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'lgpd_principios.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: lgpd_principios.png")
+    print("✓ Diagrama salvo: lgpd_principios.png")
 
 
 def create_intellectual_property_diagram():
@@ -169,7 +169,7 @@ def create_intellectual_property_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'propriedade_intelectual.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: propriedade_intelectual.png")
+    print("✓ Diagrama salvo: propriedade_intelectual.png")
 
 
 def create_ethical_reasoning_diagram():
@@ -216,7 +216,7 @@ def create_ethical_reasoning_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'raciocinio_etico.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: raciocinio_etico.png")
+    print("✓ Diagrama salvo: raciocinio_etico.png")
 
 
 def create_acm_code_diagram():
@@ -271,7 +271,7 @@ def create_acm_code_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'acm_code.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: acm_code.png")
+    print("✓ Diagrama salvo: acm_code.png")
 
 
 def create_hacker_types_diagram():
@@ -315,7 +315,7 @@ def create_hacker_types_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'tipos_hackers.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: tipos_hackers.png")
+    print("✓ Diagrama salvo: tipos_hackers.png")
 
 
 def create_lgpd_flow_diagram():
@@ -375,7 +375,7 @@ def create_lgpd_flow_diagram():
     plt.savefig(os.path.join(ASSETS_DIR, 'lgpd_fluxo.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: lgpd_fluxo.png")
+    print("✓ Diagrama salvo: lgpd_fluxo.png")
 
 
 def create_software_protection_timeline():
@@ -416,7 +416,7 @@ def create_software_protection_timeline():
     plt.savefig(os.path.join(ASSETS_DIR, 'timeline_legislacao.png'), dpi=150, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print(f"✓ Diagrama salvo: timeline_legislacao.png")
+    print("✓ Diagrama salvo: timeline_legislacao.png")
 
 
 def main():
