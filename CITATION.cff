@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: >-
+  Você sabia? Inteligência Artificial e o desafio da informação justa
+message: Se você usar este trabalho, cite-o conforme abaixo.
+type: article
+authors:
+  - family-names: Fernandes
+    given-names: Henrique Augusto Gonçalves
+    affiliation: Instituto Federal de Minas Gerais — Campus Bambuí
+  - family-names: Silva
+    given-names: Marcus de Resende Chaves Scultori da
+    affiliation: Instituto Federal de Minas Gerais — Campus Bambuí
+  - family-names: Vieira
+    given-names: Mirelle Silva
+    affiliation: Instituto Federal de Minas Gerais — Campus Bambuí
+abstract: >-
+  Texto de divulgação científica sobre assimetria da informação em sistemas de
+  decisão automatizada. O texto discute o Projeto de Lei 2338/2023 e seus quatro
+  eixos: centralidade humana, transparência, não discriminação e
+  responsabilidade.
+keywords:
+  - assimetria da informação
+  - inteligência artificial
+  - PL 2338/2023
+  - decisão automatizada
+  - regulação de IA
+url: >-
+  https://ciencia.bambui.ifmg.edu.br/index.php/revista-off-line/marco-2026/inteligencia-artificial-e-o-desafio-da-informacao-justa
+license: CC-BY-4.0
+date-released: 2026-03-01
+references:
+  - type: article
+    title: Direito autoral em IAs generativas
+    authors:
+      - family-names: Rocha
+        given-names: Euler Gomes da
+        affiliation: Instituto Federal de Minas Gerais
+      - family-names: Fernandes
+        given-names: Henrique Augusto Gonçalves
+        affiliation: Instituto Federal de Minas Gerais
+      - family-names: Sant'ana
+        given-names: Daniel Reis Gonçalves
+        affiliation: Instituto Federal de Minas Gerais
+    abstract: >-
+      Análise da tensão entre inteligências artificiais generativas e os
+      fundamentos do direito autoral, a partir do caso Thaler v. Perlmutter e das
+      diretrizes do Congressional Research Service.
+    year: 2026

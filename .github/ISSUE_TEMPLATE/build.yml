@@ -1,0 +1,55 @@
+name: Falha de compilação
+description: Um documento LaTeX ou o script Python não roda.
+title: "[Build]: "
+labels: ["build", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cole a saída real do comando. Uma descrição sem a saída atrasa o
+        diagnóstico.
+  - type: dropdown
+    id: alvo
+    attributes:
+      label: O que falhou
+      options:
+        - Documento LaTeX
+        - Script generate_diagrams.py
+        - Fluxo do GitHub Actions
+    validations:
+      required: true
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo
+      placeholder: disciplinas/etica-exercicio-profissional/latex/atividade.tex
+    validations:
+      required: true
+  - type: input
+    id: comando
+    attributes:
+      label: Comando que você rodou
+      placeholder: latexmk -pdf atividade.tex
+    validations:
+      required: true
+  - type: textarea
+    id: saida
+    attributes:
+      label: Saída do erro
+      description: Cole a saída completa. Para LaTeX, inclua as linhas que começam com "!".
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Sistema operacional, versão do Python e distribuição TeX.
+      placeholder: Ubuntu 24.04, Python 3.12, TeX Live 2023
+  - type: checkboxes
+    id: coc
+    attributes:
+      label: Código de Conduta
+      options:
+        - label: Concordo em seguir o Código de Conduta deste projeto.
+          required: true
