@@ -1,0 +1,57 @@
+name: Correção em documento
+description: Erro de português, referência errada ou informação incorreta.
+title: "[Correção]: "
+labels: ["correção", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por apontar o erro. Quanto mais preciso o caminho do arquivo,
+        mais rápido a correção sai.
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo
+      description: Caminho a partir da raiz do repositório.
+      placeholder: disciplinas/etica-exercicio-profissional/notas/guia-de-estudos.md
+    validations:
+      required: true
+  - type: input
+    id: local
+    attributes:
+      label: Onde no arquivo
+      description: Número da linha, título da seção ou trecho citado.
+      placeholder: Seção "3.2 Princípios da LGPD", terceiro parágrafo
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual é o erro
+      description: Diga o que está escrito e por que está errado.
+    validations:
+      required: true
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Correção sugerida
+      description: Se você já tem o texto correto, escreva aqui.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de erro
+      options:
+        - Português ou digitação
+        - Referência bibliográfica
+        - Informação factual incorreta
+        - Formatação ou renderização
+        - Outro
+    validations:
+      required: true
+  - type: checkboxes
+    id: coc
+    attributes:
+      label: Código de Conduta
+      options:
+        - label: Concordo em seguir o Código de Conduta deste projeto.
+          required: true

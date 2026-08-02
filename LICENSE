@@ -1,0 +1,75 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2025-2026 Henrique Augusto Gonçalves Fernandes
+
+Este trabalho está licenciado sob a Licença Creative Commons Atribuição 4.0
+Internacional. Para ver uma cópia desta licença, visite:
+
+    https://creativecommons.org/licenses/by/4.0/deed.pt-BR
+
+Texto legal completo:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode.pt
+
+--------------------------------------------------------------------------------
+RESUMO DOS DIREITOS
+--------------------------------------------------------------------------------
+
+Você tem o direito de:
+
+  Compartilhar — copiar e redistribuir o material em qualquer suporte ou formato.
+  Adaptar      — remixar, transformar e criar a partir do material, para qualquer
+                 fim, mesmo comercial.
+
+O licenciante não pode revogar estes direitos desde que você respeite os termos
+da licença.
+
+De acordo com os seguintes termos:
+
+  Atribuição   — Você deve dar o crédito apropriado, prover um link para a
+                 licença e indicar se mudanças foram feitas. Você deve fazê-lo
+                 em qualquer circunstância razoável, mas de nenhuma maneira que
+                 sugira que o licenciante apoia você ou o seu uso.
+
+  Sem restrições adicionais — Você não pode aplicar termos jurídicos ou medidas
+                 de caráter tecnológico que restrinjam legalmente outros de
+                 fazerem algo que a licença permita.
+
+--------------------------------------------------------------------------------
+ESCOPO
+--------------------------------------------------------------------------------
+
+Esta licença cobre apenas o material de autoria própria deste repositório:
+
+  - Notas de aula, resumos e guias de estudo
+  - Atividades, listas de exercícios e estudos de caso
+  - Artigos e apresentações produzidos pelos autores
+  - O script Python de geração de diagramas e os diagramas gerados por ele
+
+Os artigos com múltiplos autores mantêm o crédito de todos os coautores nomeados
+em cada documento.
+
+--------------------------------------------------------------------------------
+MATERIAL DE TERCEIROS
+--------------------------------------------------------------------------------
+
+Esta licença NÃO cobre o material abaixo. Cada item mantém a licença de origem:
+
+  templates/ieee-conference/IEEEtran.cls
+      Classe LaTeX do IEEE. Licenciada sob LaTeX Project Public License.
+
+  disciplinas/etica-exercicio-profissional/latex/iftex2024.cls
+  disciplinas/etica-exercicio-profissional/latex/biblatexfix.sty
+      Classe e pacote LaTeX institucionais do IFMG.
+
+  disciplinas/*/material/*.pdf
+      Slides e leituras dos docentes das disciplinas. Direitos dos autores.
+
+  disciplinas/informatica-e-sociedade/fontes/*.pdf
+      Artigos e notas técnicas de terceiros, usados como referência.
+
+  disciplinas/etica-exercicio-profissional/material/code-of-ethics-acm.md
+      Código de Ética da ACM. Direitos da Association for Computing Machinery.
+
+  artigos/divulgacao/assets/ilustracao-sobrecarga-de-informacao.jpg
+      Ilustração do Freepik, sob a licença do banco de imagens.

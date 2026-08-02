@@ -1,0 +1,49 @@
+# LaTeX — arquivos auxiliares, gerados a cada compilação
+# Limpe com: latexmk -c
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# LibreOffice e Microsoft Office — arquivos de bloqueio e temporários
+.~lock.*#
+~$*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python — script de diagramas e verificador de links
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/

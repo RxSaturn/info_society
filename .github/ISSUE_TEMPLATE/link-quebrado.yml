@@ -1,0 +1,52 @@
+name: Link quebrado
+description: Um link interno ou externo não abre.
+title: "[Link]: "
+labels: ["link quebrado", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O fluxo `links.yml` verifica links a cada semana. Se você achou um antes
+        dele, registre aqui.
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo que contém o link
+      placeholder: artigos/divulgacao/README.md
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link quebrado
+      description: Cole a URL ou o caminho relativo exato.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de link
+      options:
+        - Externo (http ou https)
+        - Interno (outro arquivo do repositório)
+        - Imagem
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que acontece
+      description: Código HTTP, mensagem de erro ou "página não encontrada".
+      render: text
+  - type: input
+    id: substituto
+    attributes:
+      label: Link substituto
+      description: Se você encontrou o endereço novo, cole aqui.
+  - type: checkboxes
+    id: coc
+    attributes:
+      label: Código de Conduta
+      options:
+        - label: Concordo em seguir o Código de Conduta deste projeto.
+          required: true

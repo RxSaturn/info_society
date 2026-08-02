@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dúvida sobre o conteúdo
+    url: https://github.com/RxSaturn/info_society/discussions
+    about: Pergunte sobre o material das disciplinas aqui.
+  - name: Relato privado de segurança ou privacidade
+    url: https://github.com/RxSaturn/info_society/security/advisories/new
+    about: Não abra issue pública. Use o relato privado do GitHub.
