@@ -41,8 +41,9 @@ desktop.ini
 *.swp
 *~
 
-# Python — scripts de geração de diagramas em Docs/scripts
+# Python — script de diagramas e verificador de links
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.ruff_cache/

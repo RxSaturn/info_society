@@ -5,22 +5,22 @@ Quadro de trabalho da skill `repo-refactor`. Uma unidade equivale a um commit ou
 **Categoria:** Educacional/Estudo + Artigos (híbrida)
 **Público:** recrutadores, colegas de turma, você no futuro
 **Visibilidade:** público
-**Fora dos limites:** nada. Histórico do git nunca é reescrito.
+**Fora dos limites:** nada. Histórico do git nunca foi reescrito.
 
 ## Matriz de fases
 
-A categoria híbrida combina duas linhas da matriz. A base é Educacional/Estudo.
-Os artigos recebem o tratamento de Software + Article.
-
-| Fase | Aplica | Motivo |
+| Fase | Aplica | Estado |
 |---|---|---|
-| 3 Subtrair | sim | Artefatos LaTeX e cópias divergentes de template |
-| 4 Reestruturar | sim, média | A árvore mistura as duas disciplinas em cinco pastas |
-| 5 Código e conteúdo | sim | 1 script Python, 6 fontes LaTeX, 11 Markdown quebrados |
-| 6 Hygiene files | conjunto completo + CITATION | Repositório público com artigo publicado |
-| 7 Automação | lint, verificação de links, build LaTeX | Educacional pede lint. Artigos pedem build |
-| 8 README | sim, com Mermaid e badges | Recrutadores leem primeiro o README |
-| 9 Entrega | push na branch | Este ambiente permite push |
+| 0 Entrevista | sim | ✅ |
+| 1 Sondagem | sim | ✅ |
+| 2 Classificar e planejar | sim | ✅ |
+| 3 Subtrair | sim | ✅ |
+| 4 Reestruturar | sim, média | ✅ |
+| 5 Código e conteúdo | sim | ✅ |
+| 6 Hygiene files | conjunto completo + CITATION | ✅ |
+| 7 Automação | lint, links, build LaTeX | ✅ |
+| 8 README | sim, com Mermaid e badges | ✅ |
+| 9 Entrega | push na branch | ✅ |
 
 ---
 
@@ -28,88 +28,84 @@ Os artigos recebem o tratamento de Software + Article.
 
 - [x] Remover 6 artefatos LaTeX do rascunho IEEE (195 KB)
 - [x] Escrever `.gitignore` de LaTeX, escritório, sistema e Python
-- [ ] Rodar `latexmk -c` nas 3 árvores LaTeX e confirmar que não sobra artefato
-- [ ] **Decisão D1:** `info.md` na raiz. Links sobre energia renovável, sem relação com
-      as duas disciplinas. Manter, mover ou remover?
-- [ ] **Decisão D2:** `IEEEtran_HOWTO.pdf`, 656 KB. É o maior arquivo do repositório e
-      é manual de terceiros, baixável do CTAN. Remover?
-- [ ] **Decisão D3:** duas cópias divergentes de `IEEEtran.cls` (275 KB e 281 KB).
-      Consolidar em uma só sob `templates/`?
+- [x] Confirmar que não sobra artefato LaTeX na árvore
+- [x] **D1** `info.md` → movido para `disciplinas/informatica-e-sociedade/fontes/`
+      como `links-energia-e-clima.md`, com cabeçalho de contexto
+- [x] **D2** `IEEEtran_HOWTO.pdf` removido (656 KB)
+- [x] **D3** Cópia duplicada de `IEEEtran.cls` removida (284 KB). Era o mesmo
+      V1.8b, só com fim de linha CRLF
+- [x] `templates/ifslides2024/` removido (268 KB)
+- [x] Template IEEE em branco e PDF de compilação do rascunho removidos (212 KB)
+- [x] `fig1.png` removido (16 KB)
+
+Total removido: **1589 KB**.
 
 ## Fase 4 — Reestruturar
 
-Aplicar com `git mv` para o histórico seguir o arquivo.
+- [x] Criar `artigos/` e mover os três trabalhos
+- [x] Criar `disciplinas/etica-exercicio-profissional/`
+- [x] Criar `disciplinas/informatica-e-sociedade/`
+- [x] Criar `templates/`
+- [x] Tirar o hash de download dos nomes dos PDFs de aula
+- [x] Corrigir os 21 links internos quebrados pela movimentação
 
-- [ ] Criar `artigos/` e mover os três trabalhos finais para lá
-- [ ] Criar `disciplinas/etica-exercicio-profissional/` e reunir `Docs/` e `Etica/`
-- [ ] Criar `disciplinas/informatica-e-sociedade/` e reunir `Material Aulas/` e `Trabalho Final/`
-- [ ] Criar `templates/` e reunir `ifslides2024-main/`, `iftex2024.cls` e `IEEEtran.cls`
-- [ ] Corrigir todos os links internos quebrados pela movimentação
-
-### Layout alvo
-
-```text
-info_society/
-├── .github/                  workflows, dependabot, templates de issue e PR
-├── artigos/
-│   ├── direito-autoral-ia/          artigo IEEE de Ética + CITATION.cff
-│   ├── assimetria-informacao/       artigo e apresentação de Inf. e Sociedade
-│   └── divulgacao/                  texto publicado na Revista Off-line
-├── disciplinas/
-│   ├── etica-exercicio-profissional/
-│   │   ├── notas/                   resumos de aula
-│   │   ├── atividades/              atividades entregues
-│   │   ├── material/                PDFs do professor
-│   │   └── latex/                   fontes .tex e .bib
-│   └── informatica-e-sociedade/
-│       ├── material/                slides e leituras
-│       └── fontes/                  artigos e notas técnicas de referência
-├── templates/                       classes LaTeX institucionais e IEEE
-└── docs/img/                        imagens do README
-```
+69 renomeios detectados pelo git, 64 deles a 100% de similaridade.
 
 ## Fase 5 — Código e conteúdo
 
-- [ ] **Defeito crítico:** desembrulhar 11 arquivos `.md` que são JSON cru.
-      O Markdown real está em `formats.markdown.content`. Hoje eles renderizam
-      como JSON escapado no GitHub.
-- [ ] Rodar `python3 Docs/scripts/generate_diagrams.py` e comparar os 8 PNG gerados
-      com os que estão versionados
-- [ ] Rodar `ruff check` no script Python e corrigir o que for mecânico
-- [ ] Compilar as 3 árvores LaTeX com `latexmk -pdf` e registrar sucesso ou falha
-- [ ] Verificar os links externos dos arquivos Markdown
+- [x] Desembrulhar 11 arquivos `.md` que eram JSON cru do conversor de PDF
+- [x] Remover 33 tags `<page_number>` dos mesmos arquivos
+- [x] Corrigir 4 URLs com `%20` injetado no meio do domínio
+- [x] `ruff check` — 8 erros `F541` corrigidos, agora limpo
+- [x] Rodar `generate_diagrams.py` — 8 PNG gerados
+- [x] **Defeito real:** `biblatexfix.sty` ausente do diretório LaTeX de Ética
+- [x] Compilar as árvores LaTeX e registrar o resultado
 
 ## Fase 6 — Hygiene files
 
-Ordem fixa: LICENSE, .gitignore, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG,
-templates de issue, template de PR.
-
-- [ ] **Decisão D4:** qual licença? MIT, Apache-2.0, GPL-3.0 ou CC BY 4.0
-- [ ] `CONTRIBUTING.md`
-- [ ] `CODE_OF_CONDUCT.md` — Contributor Covenant 2.1
-- [ ] `SECURITY.md`
-- [ ] `CHANGELOG.md` — Keep a Changelog 1.1.0
-- [ ] `CITATION.cff` do artigo publicado
-- [ ] `.github/ISSUE_TEMPLATE/*.yml` e `config.yml`
-- [ ] `.github/PULL_REQUEST_TEMPLATE.md`
+- [x] **D4** Licença: Creative Commons Attribution 4.0 International
+- [x] `LICENSE` com escopo e lista de material de terceiros
+- [x] `CONTRIBUTING.md`
+- [x] `CODE_OF_CONDUCT.md` — Contributor Covenant 2.1
+- [x] `SECURITY.md`
+- [x] `CHANGELOG.md` — Keep a Changelog 1.1.0
+- [x] `CITATION.cff` do artigo publicado
+- [x] 3 formulários de issue + `config.yml`
+- [x] `.github/PULL_REQUEST_TEMPLATE.md`
 
 ## Fase 7 — Automação
 
-- [ ] `.github/workflows/ci.yml` — ruff no script Python
-- [ ] `.github/workflows/latex.yml` — compilar os `.tex` e publicar o PDF como artefato
-- [ ] `.github/workflows/links.yml` — verificar links quebrados no Markdown
-- [ ] `.github/dependabot.yml` — ecossistemas `github-actions` e `pip`
-- [ ] Validar que todo YAML faz parse com `yaml.safe_load`
+- [x] `ci.yml` — ruff, diagramas e links relativos
+- [x] `latex.yml` — compila e publica os PDFs como artefato
+- [x] `links-externos.yml` — verificação semanal de URLs
+- [x] `.github/scripts/check_links.py` — substitui action de terceiros
+- [x] `.github/dependabot.yml`
+- [x] Validar que todo YAML faz parse
+
+Nenhuma action de terceiros. Nada a fixar em SHA.
 
 ## Fase 8 — README
 
-- [ ] **Decisão D5:** README bilíngue? `README.md` em inglês mais `README.pt-BR.md`
-      em português é a convenção para recrutadores internacionais
-- [ ] Linha de badges com URLs reais e verificadas
-- [ ] Diagrama Mermaid validado com `mmdc`
-- [ ] Lista de imagens que só você pode produzir
+- [x] **D5** Idioma: português só
+- [x] Linha de badges pela sintaxe do shields.io
+- [x] Sumário com links de volta ao topo
+- [x] Diagrama Mermaid validado com `mmdc`
+- [x] Tabela de resultados verificados
+- [x] 3 marcadores de imagem `TODO(img)`
 
 ## Fase 9 — Entrega
 
-- [ ] Push na branch `claude/assimetria-informacao-doc-9u0ong`
-- [ ] Relatório final com tamanhos, comandos rodados e saída real
+- [x] Push na branch `claude/assimetria-informacao-doc-9u0ong`
+- [x] Relatório final
+
+---
+
+## Decisões que continuam com você
+
+| Item | Situação |
+|---|---|
+| Badges do shields.io | Montados pela sintaxe documentada. O proxy deste ambiente bloqueia `img.shields.io`, então eu **não** confirmei que renderizam |
+| Badges de workflow | Vão mostrar "no status" até os workflows rodarem na branch `main` |
+| Imagens `TODO(img)` | Três marcadores no README. Só você pode produzi-las |
+| `manual_iftex2024.tex` | Não compila sem `-shell-escape` e `pygmentize`. É manual de terceiros |
+| Links de publicação | O proxy bloqueia os dois domínios. Registrados como você passou, sem abrir |
