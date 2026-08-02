@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > Esta é a transcrição em Markdown do texto de divulgação científica.
-> O documento original está em [`Assimetria_da_Informacao.odt`](Assimetria_da_Informacao.odt).
+> O documento original está em [`assimetria-da-informacao.odt`](assimetria-da-informacao.odt).
 > A versão publicada está na [Revista Off-line do IFMG Bambuí](https://ciencia.bambui.ifmg.edu.br/index.php/revista-off-line/marco-2026/inteligencia-artificial-e-o-desafio-da-informacao-justa).
 
 ---

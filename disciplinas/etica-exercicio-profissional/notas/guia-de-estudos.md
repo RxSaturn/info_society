@@ -67,7 +67,7 @@ A ética em computação serve como guia para:
 
 ### O que são?
 
-![Relação entre Ética, Moral e Legislação](assets/etica_moral_lei.png)
+![Relação entre Ética, Moral e Legislação](../assets/etica_moral_lei.png)
 
 **Ética:** Reflexão sistemática e filosófica sobre a moral. Questiona os fundamentos da moral e busca estabelecer critérios racionais para avaliação das condutas humanas.
 
@@ -125,7 +125,7 @@ Em decisões profissionais:
 
 A **Ética Profissional** é o conjunto de princípios, valores e normas de conduta que devem orientar o exercício de determinada profissão. Constitui aplicação específica da ética geral ao contexto das atividades profissionais.
 
-![Estrutura do Código de Ética da ACM](assets/acm_code.png)
+![Estrutura do Código de Ética da ACM](../assets/acm_code.png)
 
 ### Qual problema resolve?
 
@@ -175,7 +175,7 @@ A **Ética Profissional** é o conjunto de princípios, valores e normas de cond
 
 **Raciocínios na Tomada de Decisão Ética:**
 
-![Tipos de Raciocínio Ético](assets/raciocinio_etico.png)
+![Tipos de Raciocínio Ético](../assets/raciocinio_etico.png)
 
 1. **Consequencialista (Utilitarista):**
    - Foco nas consequências das ações
@@ -216,7 +216,7 @@ c) Princípios da ACM
 
 A **Lei Geral de Proteção de Dados (LGPD)** — Lei nº 13.709/2018 — é o principal marco regulatório brasileiro sobre tratamento de dados pessoais. Inspirada no GDPR europeu, estabelece princípios, direitos, obrigações e mecanismos de governança relacionados à proteção de dados.
 
-![10 Princípios da LGPD](assets/lgpd_principios.png)
+![10 Princípios da LGPD](../assets/lgpd_principios.png)
 
 ### Qual problema resolve?
 
@@ -244,7 +244,7 @@ A **Lei Geral de Proteção de Dados (LGPD)** — Lei nº 13.709/2018 — é o p
 
 ### Como pode ser utilizado?
 
-![Fluxo de Direitos na LGPD](assets/lgpd_fluxo.png)
+![Fluxo de Direitos na LGPD](../assets/lgpd_fluxo.png)
 
 **Direitos dos Titulares (Art. 18):**
 - Confirmação e acesso aos dados
@@ -306,7 +306,7 @@ c) Quais direitos os usuários podem exercer?
 
 A **Propriedade Intelectual** visa estimular a invenção de novos dispositivos, o desenvolvimento de novos processos e a criação de novas obras que possam melhorar o cotidiano da sociedade. No contexto de software, refere-se aos direitos sobre programas de computador.
 
-![Formas de Proteção da Propriedade Intelectual](assets/propriedade_intelectual.png)
+![Formas de Proteção da Propriedade Intelectual](../assets/propriedade_intelectual.png)
 
 ### Qual problema resolve?
 
@@ -387,7 +387,7 @@ c) Requisitos de atribuição
 
 **Acesso não autorizado (hacking)** ocorre quando alguém tenta executar rotinas sem a devida autorização em determinado sistema computacional. Pode incluir funções de administrador, leitura ou manipulação de informações, danificação de arquivos e acesso a outros computadores.
 
-![Tipos de Hackers](assets/tipos_hackers.png)
+![Tipos de Hackers](../assets/tipos_hackers.png)
 
 ### Qual problema resolve?
 
@@ -536,7 +536,7 @@ Compreender os tipos de acesso não autorizado permite:
 
 ## Evolução da Legislação no Brasil
 
-![Timeline da Legislação sobre Software e Dados](assets/timeline_legislacao.png)
+![Timeline da Legislação sobre Software e Dados](../assets/timeline_legislacao.png)
 
 ---
 

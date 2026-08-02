@@ -8,7 +8,7 @@
 
 O artigo foi concluído e entregue como **"Direito autoral em IAs generativas"**.
 
-**Versão final:** [`Etica/Artigo/Direito_Autoral_em_IAs_Generativas.pdf`](../../../Artigo/Direito_Autoral_em_IAs_Generativas.pdf)
+**Versão final:** [`artigos/direito-autoral-ia/direito-autoral-em-ias-generativas.pdf`](../direito-autoral-em-ias-generativas.pdf)
 
 ## Por que este diretório continua aqui
 

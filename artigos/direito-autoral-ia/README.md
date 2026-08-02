@@ -12,7 +12,7 @@ Esta pasta guarda a versão entregue.
 | Páginas | 5 |
 | Orientação | Prof. Felipe Faria |
 
-**Arquivo:** [`Direito_Autoral_em_IAs_Generativas.pdf`](Direito_Autoral_em_IAs_Generativas.pdf)
+**Arquivo:** [`direito-autoral-em-ias-generativas.pdf`](direito-autoral-em-ias-generativas.pdf)
 
 ## Resumo
 
@@ -34,11 +34,11 @@ fair use, ética em IA.
 
 ## Histórico
 
-O artigo começou em `Etica/Material/artigo_etica/IEEE-conference-template-062824/`,
+O artigo começou em `artigos/direito-autoral-ia/rascunho-deprecated/`,
 sob o título provisório "Copyright em IAs generativas". Aquele diretório está
 **deprecated**. Ele guarda apenas o rascunho LaTeX e o material do template.
-Leia [`DEPRECATED.md`](../Material/artigo_etica/IEEE-conference-template-062824/DEPRECATED.md)
+Leia [`DEPRECATED.md`](rascunho-deprecated/DEPRECATED.md)
 antes de usar qualquer arquivo de lá.
 
 A análise que serviu de base está em
-[`../Material/artigo_etica/analise_etica_copyright_2025.md`](../Material/artigo_etica/analise_etica_copyright_2025.md).
+[`analise-fontes-2025.md`](analise-fontes-2025.md).

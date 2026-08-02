@@ -25,7 +25,7 @@ do trabalho final da disciplina de Informática e Sociedade.
 
 | Arquivo | Descrição |
 |---|---|
-| [`Assimetria_da_Informacao.odt`](Assimetria_da_Informacao.odt) | Documento original enviado para a revista, em OpenDocument |
+| [`assimetria-da-informacao.odt`](assimetria-da-informacao.odt) | Documento original enviado para a revista, em OpenDocument |
 | [`assimetria-da-informacao.md`](assimetria-da-informacao.md) | Transcrição em Markdown, legível direto no GitHub |
 | [`assets/ilustracao-sobrecarga-de-informacao.jpg`](assets/ilustracao-sobrecarga-de-informacao.jpg) | Ilustração que acompanha o texto |
 
@@ -34,7 +34,7 @@ e segue a licença do próprio banco de imagens. Ela não está coberta pela lic
 
 ### Trabalhos relacionados neste repositório
 
-- [`Final/Artigo - Informática e Sociedade.pdf`](../Final/Artigo%20-%20Inform%C3%A1tica%20e%20Sociedade.pdf) — artigo completo da disciplina
-- [`Final/Apresentação - Informática e Sociedade.pdf`](../Final/Apresenta%C3%A7%C3%A3o%20-%20Inform%C3%A1tica%20e%20Sociedade.pdf) — apresentação do seminário
-- [`Trabalho Final/`](../Trabalho%20Final/) — artigos e notas técnicas usados como fonte
-- [`Docs/Atividade_PL2338_(Henrique_Augusto).md`](../Docs/Atividade_PL2338_%28Henrique_Augusto%29.md) — análise anterior do PL 2338/2023
+- [`artigos/assimetria-informacao/artigo.pdf`](../assimetria-informacao/artigo.pdf) — artigo completo da disciplina
+- [`artigos/assimetria-informacao/apresentacao.pdf`](../assimetria-informacao/apresentacao.pdf) — apresentação do seminário
+- [`disciplinas/informatica-e-sociedade/fontes/`](../../disciplinas/informatica-e-sociedade/fontes/) — artigos e notas técnicas usados como fonte
+- [`disciplinas/etica-exercicio-profissional/atividades/atividade-pl-2338.md`](../../disciplinas/etica-exercicio-profissional/atividades/atividade-pl-2338.md) — análise anterior do PL 2338/2023
