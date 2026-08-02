@@ -1,0 +1,73 @@
+name: LaTeX
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.tex"
+      - "**.cls"
+      - "**.sty"
+      - "**.bib"
+      - ".github/workflows/latex.yml"
+  pull_request:
+    paths:
+      - "**.tex"
+      - "**.cls"
+      - "**.sty"
+      - "**.bib"
+      - ".github/workflows/latex.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compilar documentos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # O conjunto de pacotes abaixo e o minimo que compila iftex2024.cls.
+      # texlive-full baixa cerca de 5 GB e nao e necessario aqui.
+      - name: Instalar TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-lang-portuguese \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-science \
+            texlive-bibtex-extra \
+            biber
+
+      # manual_iftex2024.tex fica de fora. Ele usa o pacote minted, que exige a
+      # flag -shell-escape e o pygmentize instalado. Esse arquivo e o manual da
+      # classe, material de terceiros, e nao faz parte do trabalho academico.
+      - name: Compilar os documentos de Ética
+        working-directory: disciplinas/etica-exercicio-profissional/latex
+        run: |
+          for doc in atividade resumo_final exemplo_atividade; do
+            echo "::group::$doc.tex"
+            latexmk -pdf -interaction=nonstopmode -halt-on-error "$doc.tex"
+            echo "::endgroup::"
+          done
+
+      - name: Listar os PDFs gerados
+        working-directory: disciplinas/etica-exercicio-profissional/latex
+        run: ls -lh ./*.pdf
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: pdfs-etica
+          path: disciplinas/etica-exercicio-profissional/latex/*.pdf
+          if-no-files-found: error
+          retention-days: 30

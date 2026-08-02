@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ruff
+        run: pip install ruff==0.15.8
+
+      - name: ruff check
+        run: ruff check .
+
+  diagramas:
+    name: Gerar diagramas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install matplotlib numpy
+
+      # O script escreve os 8 PNG em disciplinas/etica-exercicio-profissional/assets.
+      # A CI so confirma que ele roda. Ela nao commita o resultado, porque versoes
+      # diferentes do matplotlib produzem PNGs visualmente iguais mas nao identicos.
+      - name: Rodar generate_diagrams.py
+        run: python3 disciplinas/etica-exercicio-profissional/scripts/generate_diagrams.py
+
+      - name: Conferir que os 8 diagramas existem
+        run: |
+          count=$(ls disciplinas/etica-exercicio-profissional/assets/*.png | wc -l)
+          echo "diagramas encontrados: $count"
+          test "$count" -eq 8
+
+  links:
+    name: Links relativos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verificar links relativos
+        run: python3 .github/scripts/check_links.py --relative

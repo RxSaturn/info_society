@@ -1,0 +1,25 @@
+name: Links externos
+
+# Roda por agendamento, nao a cada push. Uma falha aqui costuma indicar que um
+# site de terceiros saiu do ar ou mudou de endereco, nao um erro no repositorio.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Verificar URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verificar links externos
+        run: python3 .github/scripts/check_links.py --external
