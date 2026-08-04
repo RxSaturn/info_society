@@ -30,7 +30,7 @@ jobs:
     name: Compilar documentos
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # O conjunto de pacotes abaixo e o minimo que compila iftex2024.cls.
       # texlive-full baixa cerca de 5 GB e nao e necessario aqui.
